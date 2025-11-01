@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claws and Ashes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Menu Principal -->
+    <div id="menu-principal">
+        <h1>🐱 CLAWS AND ASHES ⚔️</h1>
+        <button class="menu-btn" onclick="mostrarLogin()">JOGAR</button>
+        <button class="menu-btn" onclick="mostrarControles()">CONTROLES</button>
+    </div>
+
+    <!-- Login/Cadastro -->
+    <div id="login-cadastro">
+        <h2 id="form-titulo">Login</h2>
+        <div class="form-group">
+            <label>Usuário:</label>
+            <input type="text" id="usuario" maxlength="50">
+        </div>
+        <div class="form-group">
+            <label>Senha:</label>
+            <input type="password" id="senha" maxlength="50">
+        </div>
+        <div class="btn-container">
+            <button class="btn btn-primary" onclick="fazerLogin()">Entrar</button>
+            <button class="btn btn-secondary" onclick="fazerCadastro()">Cadastrar</button>
+            <button class="btn" style="background: #666;" onclick="voltarMenu()">Voltar</button>
+        </div>
+    </div>
+
+    <!-- HUD do Jogo -->
+    <div id="hud">
+        <div class="hud-item">
+            <strong>Vida:</strong>
+            <div id="health-bar"><div id="health-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="hud-item">💰 Moedas: <span id="moedas-count">0</span></div>
+        <div class="hud-item">⭐ Pontos: <span id="pontos-count">0</span></div>
+        <div class="hud-item">📍 Nível: <span id="nivel-count">1</span></div>
+    </div>
+
+    <!-- Menu de Pausa -->
+    <div id="menu-pausa">
+        <h2>⏸️ PAUSA</h2>
+        <button class="menu-btn" onclick="continuarJogo()">Continuar</button>
+        <button class="menu-btn" onclick="reiniciarJogo()">Reiniciar</button>
+        <button class="menu-btn" onclick="voltarMenuPrincipal()">Menu Principal</button>
+    </div>
+
+    <!-- Controles Info -->
+    <div class="controls-info" id="controls-info">
+        <strong>Controles:</strong><br>
+        ← → = Mover | ↑/Espaço = Pular | Z/X = Atacar | P/ESC = Pausa
+    </div>
+
+    <!-- Mensagem -->
+    <div class="mensagem" id="mensagem"></div>
+
+    <!-- Canvas do Jogo -->
+    <canvas id="game-canvas" width="1000" height="600"></canvas>
+
+    <script src="assets/js/entities.js"></script>
+    <script src="assets/js/game.js"></script>
+    <script src="assets/js/ui.js"></script>
+</body>
+</html>
